@@ -18,19 +18,19 @@ legal:
         authorized_status: ~     # teacher (art. 57) or regulated_profession (art. 59) lifts the guard
 ```
 
-A jurist keeps no practice: omnibase/office is not needed, and none of the practice's pages, tables
+A jurist keeps no practice: omnipack/office is not needed, and none of the practice's pages, tables
 or checks is loaded. The profile is the guard:
 
 - `Jurist\Service\RegulatedActivityGuard::check($text)` - null, or `jurist.guard.legal_consultation` /
   `jurist.guard.deed_drafting` (domain `legal`) when the text announces a reserved activity
   (`Jurist\Enum\ReservedActivity`: "consultation juridique", "conseil juridique personnalisé",
   "rédaction d'actes", "legal advice"...), whatever the offering was filed under;
-- with [omnibase/consulting](https://github.com/glitchr-omnisense/omnibase-consulting), its rule
+- with [omnipack/consulting](https://github.com/glitchr-omnisense/omnipack-consulting), its rule
   `Jurist\Consulting\OfferingRule` (an `OfferingRuleInterface` of that bundle): an offering whose title,
   sentence or presentation announces one does not validate, and the back office prints why under that
   text.
 
-Until 2026-10-09 this was omnibase/consulting's `RegulatedActivityGuard` (`consulting.regulated_activity_guard`,
+Until 2026-10-09 this was omnipack/consulting's `RegulatedActivityGuard` (`consulting.regulated_activity_guard`,
 `consulting.authorized_status`): a site moves those two options here, as above.
 
 It is a safeguard written into the code, not legal advice: what it does not find is not thereby

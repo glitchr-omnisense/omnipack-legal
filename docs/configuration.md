@@ -45,7 +45,7 @@ legal:
         # Where the domain name is read when legal.lawyer.domains is empty.
         default_uri:          '%env(default::DEFAULT_URI)%'
 
-        # Paying a fee note online - fees only, never clients' funds. Needs omnibase/marketplace: without it the link is not shown, whatever is set here.
+        # Paying a fee note online - fees only, never clients' funds. Needs omnipack/marketplace: without it the link is not shown, whatever is set here.
         payment:
             enabled:              false
 
@@ -91,7 +91,7 @@ legal:
 | `wording` | none | `Wording`: expressions added to the built-in list the texts are checked against |
 | `lawyer.domains` | none: the host of `lawyer.default_uri` | `Domains`, the domain name check (RIN art. 10.5), the memo for the Ordre |
 | `lawyer.default_uri` | `%env(default::DEFAULT_URI)%` | `Domains`, when `lawyer.domains` is empty |
-| `lawyer.payment.enabled`, `route` | false, null | `FeePayment`: paying a fee note online, with omnibase/marketplace only |
+| `lawyer.payment.enabled`, `route` | false, null | `FeePayment`: paying a fee note online, with omnipack/marketplace only |
 | `notary.email_suffix` | `notaires.fr` | the professional e-mail check (règlement professionnel art. 16.3) |
 | `notary.tariff.*` | the Code de commerce, the order of 25 February 2026, its end on 2028-02-29, the profession's page | `/tarifs`, `legal_tariff()`, the tariff check (past `until`, the back office asks for the new order) |
 | `jurist.authorized_status` | null: `teacher` (art. 57) or `regulated_profession` (art. 59) | `RegulatedActivityGuard`, the consulting offering rule |
@@ -103,12 +103,12 @@ Only the chosen profession's section becomes parameters
 ## Services
 
 `config/services.php` loads the practice's common part (`src/Practice`, on
-omnibase/office) when the profession keeps a practice (a lawyer, a notary),
+omnipack/office) when the profession keeps a practice (a lawyer, a notary),
 and the chosen profession's directory alone (`src/Lawyer`, `src/Notary` or
 `src/Jurist`); `bin/console debug:container --tag=legal.profile` lists what
 the profile registered. The
 routes follow the same rule through `Base\Legal\Routing\ProfileRouteLoader`
-([omnibase/legal](index.md#installation)).
+([omnipack/legal](index.md#installation)).
 
 ## Translations
 

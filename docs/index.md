@@ -1,9 +1,9 @@
 ---
-title: omnibase/legal
+title: omnipack/legal
 order: 1
 ---
 
-# omnibase/legal
+# omnipack/legal
 
 The legal professions, one bundle and a profile for each. A site says which profession it is for;
 the bundle loads that profile, and it alone.
@@ -13,7 +13,7 @@ the bundle loads that profile, and it alone.
 ## Installation
 
 ```sh
-composer require omnibase/legal          # a lawyer or a notary: omnibase/office too
+composer require omnipack/legal          # a lawyer or a notary: omnipack/office too
 ```
 
 ```php
@@ -29,14 +29,14 @@ legal:
 ```
 
 ```yaml
-# config/routes.yaml - after omnibase/office's
+# config/routes.yaml - after omnipack/office's
 legal:
     resource: .
     type: legal
 ```
 
 The loader imports the practice's pages and the chosen profile's, the back office's when
-omnibase/admin is installed - none of another profession's.
+omnipack/admin is installed - none of another profession's.
 
 ```yaml
 # config/packages/security.yaml
@@ -64,7 +64,7 @@ In the layout, after the office's stylesheet:
 ```
 src/
   Profession.php          lawyer | notary | jurist; hasPractice()
-  Practice/               what a firm and an office share, on omnibase/office
+  Practice/               what a firm and an office share, on omnipack/office
     ProfileInterface      what a profession tells the practice: what identifies it,
                           its own forbidden words, its page of what it costs
     Entity/Area           a field of practice (table legal_area), its list "items"
@@ -78,7 +78,7 @@ src/
 
 A profile's folder is loaded only when it is the site's profession, and every service in it carries
 the tag `legal.profile` with its profession (`debug:container --tag=legal.profile`). Its checks are
-omnibase/office's `ComplianceCheckInterface` (autoconfigured): only the chosen profile's run in the
+omnipack/office's `ComplianceCheckInterface` (autoconfigured): only the chosen profile's run in the
 widget. Its entities are mapped by `LegalExtension::prepend()` for that profession alone - a site has no
 table of another's.
 
@@ -103,7 +103,7 @@ legal:
     wording: []              # expressions added to the built-in list
     lawyer:
         domains: []          # RIN art. 10.5; none: the host of DEFAULT_URI
-        payment: { enabled: false, route: ~ }   # fees only, with omnibase/marketplace
+        payment: { enabled: false, route: ~ }   # fees only, with omnipack/marketplace
     notary:
         email_suffix: notaires.fr
         tariff: { code_url: …, order: 'arrêté du 25 février 2026', order_url: …, until: '2028-02-29', info_url: … }
@@ -131,13 +131,13 @@ Only the chosen profession's section becomes parameters (`legal.lawyer.domains`,
 |---|---|---|
 | `legal_areas`, `legal_area` | `/domaines`, `/domaines/{slug}` | the fields of practice |
 | `legal_mediation` | `/mediation` | the practice, then the profession's consumer mediator, then its professional body |
-| `legal_request` | `/rendez-vous/demande` | a first appointment asked without an account (omnibase/office's form) |
+| `legal_request` | `/rendez-vous/demande` | a first appointment asked without an account (omnipack/office's form) |
 | `legal_space` | `/espace` | the client's space: appointments, documents |
 | `legal_fees` | `/honoraires` | lawyer: how fees are set, the agreement, paying online |
 | `legal_tariff` | `/tarifs` | notary: what the costs are made of, the official text, the discounts |
 | `legal_admin_declaration` | `/admin/legal/declaration` | lawyer: the memo for the conseil de l'Ordre |
 
-Templates extend omnibase/office's layout and are overridden the usual way
+Templates extend omnipack/office's layout and are overridden the usual way
 (`templates/bundles/LegalBundle/...`). Twig: `legal_profession()`, `legal_record()`,
 `legal_areas(member)`, `legal_mediator()`, `legal_rules_url()`, `legal_fees_route()`; a lawyer's
 `legal_attorney(member)`, `legal_payment()`; a notary's `legal_tariff()`.
@@ -153,7 +153,7 @@ in the `legal` domain. A jurist's site declares its own.
 
 The two bundles were one structure twice; they are abandoned for this one (2026-10-09). For a site:
 
-- `composer require omnibase/legal` in place of either; `Base\Legal\LegalBundle` in `config/bundles.php`;
+- `composer require omnipack/legal` in place of either; `Base\Legal\LegalBundle` in `config/bundles.php`;
   `legal.profession`; the routes by `type: legal`;
 - classes: `Base\Lawyer\Entity\Area` / `Base\Notary\Entity\Area` → `Base\Legal\Practice\Entity\Area`
   (`getMatters()` / `getDeeds()` → `getItems()`), `Base\Lawyer\Entity\Attorney` →
