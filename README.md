@@ -29,6 +29,10 @@ site has no table, page nor check of a lawyer's.
 composer require omnipack/legal            # and omnipack/office for a lawyer or a notary
 ```
 
+It needs omnisense/omnibase 7.2 and omnibridge/symfony 3.2, and no Doctrine package (since 3.0): the persistence is
+the site's choice, `omnibridge/doctrine` (with Doctrine's ORM and DoctrineBundle, which the site requires itself) or
+`omnibridge/eloquent`.
+
 Under Symfony, enable the bundle, choose the profile and import its pages:
 
 ```php
@@ -50,8 +54,9 @@ legal:
     type: legal
 ```
 
-Then the roles of [docs/index.md](docs/index.md#installation) and a migration (`legal_area`,
-`legal_area_member`, a lawyer's `legal_attorney`). A lawyer's site serves `/honoraires`, a notary's
+Then the roles of [docs/index.md](docs/index.md#installation) and the tables (`legal_area`,
+`legal_area_member`, a lawyer's `legal_attorney`): a migration with Doctrine, `bin/console omnibridge:schema:create`
+(then `omnibridge:schema:update --force` after an upgrade) with omnibridge/eloquent. A lawyer's site serves `/honoraires`, a notary's
 `/tarifs`, every profile `/domaines` and `/mediation`.
 
 ## First use

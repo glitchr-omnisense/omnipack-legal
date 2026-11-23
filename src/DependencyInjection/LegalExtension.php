@@ -40,8 +40,9 @@ class LegalExtension extends AbstractBaseExtension implements PrependExtensionIn
      * configuration:
      *
      *   - the practice's entities (the fields of practice) and the
-     *     profile's own (a lawyer's Attorney), mapped for it alone - a site
-     *     has no table of a profession that is not its own;
+     *     profile's own (a lawyer's Attorney), entities for it alone
+     *     (base.entity_folders, on either persistence) - a site has no table
+     *     of a profession that is not its own;
      *   - omnibase/office's pages in the profession's words: the contact
      *     form's warning (nothing confidential here: the client's space is
      *     for that), the menu of the client's space, where the e-mails send
@@ -54,7 +55,7 @@ class LegalExtension extends AbstractBaseExtension implements PrependExtensionIn
             return;     // load() says what is missing
         }
         $src = \dirname(__DIR__);
-        $mappings = [];
+        $folders = [];
 
         if ($profession->hasPractice() && $container->hasExtension('office')) {
             $container->prependExtensionConfig('office', [
@@ -62,16 +63,13 @@ class LegalExtension extends AbstractBaseExtension implements PrependExtensionIn
                 'contact' => ['notice' => '@legal.'.$profession->value.'.contact.notice'],
                 'booking' => ['space_route' => 'legal_space'],
             ]);
-            $mappings['LegalPractice'] = ['dir' => $src.'/Practice/Entity', 'prefix' => 'Base\\Legal\\Practice\\Entity'];
+            $folders[$src.'/Practice/Entity'] = 'Base\\Legal\\Practice\\Entity';
         }
         if (is_dir($src.'/'.$profession->folder().'/Entity')) {
-            $mappings['Legal'.$profession->folder()] = ['dir' => $src.'/'.$profession->folder().'/Entity', 'prefix' => 'Base\\Legal\\'.$profession->folder().'\\Entity'];
+            $folders[$src.'/'.$profession->folder().'/Entity'] = 'Base\\Legal\\'.$profession->folder().'\\Entity';
         }
-        if ([] !== $mappings && $container->hasExtension('doctrine')) {
-            foreach ($mappings as $name => $mapping) {
-                $mappings[$name] = $mapping + ['is_bundle' => false, 'type' => 'attribute', 'alias' => $name];
-            }
-            $container->prependExtensionConfig('doctrine', ['orm' => ['mappings' => $mappings]]);
+        if ([] !== $folders) {
+            $container->prependExtensionConfig('base', ['entity_folders' => ['include' => $folders]]);
         }
     }
 

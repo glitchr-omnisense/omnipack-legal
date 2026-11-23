@@ -50,8 +50,10 @@ security:
         ROLE_ADMIN:     [ROLE_STAFF]
 ```
 
-Then `make:migration`: a lawyer's or a notary's site gets `legal_area` and `legal_area_member`; a
-lawyer's `legal_attorney` too; a jurist's none.
+Then the tables - `make:migration` with Doctrine, `omnibridge:schema:create` (then `omnibridge:schema:update --force`)
+with omnibridge/eloquent: a lawyer's or a notary's site gets `legal_area` and `legal_area_member`; a
+lawyer's `legal_attorney` too; a jurist's none. The profession's folders are given to the entities' discovery
+(`base.entity_folders`), on either persistence; the persistence is the site's choice, no Doctrine package is required.
 
 In the layout, after the office's stylesheet:
 
