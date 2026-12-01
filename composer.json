@@ -27,7 +27,7 @@
         "php": "^8.2",
         "doctrine/collections": "^3.1",
         "omnibridge/symfony": "^3.2",
-        "omnisense/omnibase": "^7.2",
+        "omnisense/omnibase": "^7.2|^8.0",
         "symfony/config": "^6.4|^7.0|^8.0",
         "symfony/dependency-injection": "^6.4|^7.0|^8.0",
         "symfony/http-kernel": "^6.4|^7.0|^8.0",
@@ -51,6 +51,7 @@
         "omnibase/legal": "self.version"
     },
     "suggest": {
+        "omnibridge/demo": "Its demonstration accounts (src/Demo, one for each role of the trade), declared where omnibridge/demo is installed - omnibase 8.0 moved the demonstration out of the core; without it they are left out (config/services.php: interface_exists)",
         "omnibridge/doctrine": "The persistence on Doctrine's ORM (base.persistence: doctrine): the bundle reads and writes through it",
         "omnibridge/eloquent": "The persistence on Illuminate's database (base.persistence: eloquent): the bundle reads and writes through it",
         "omnipack/office": "Required by the lawyers' and the notaries' profiles (a practice: fields of practice, appointments, the client's space, the compliance widget); a jurist's site does without",
