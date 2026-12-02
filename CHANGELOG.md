@@ -12,7 +12,7 @@ omnibridge/doctrine (omnisense/omnibase 7.2, omnibridge/symfony 3.2).
 - `doctrine/orm` and `doctrine/doctrine-bundle` leave `require`; they stay in `require-dev` for the Doctrine half of
   the suite. A site on Doctrine requires them itself, with `omnibridge/doctrine`; one on Eloquent requires
   `omnibridge/eloquent`. `doctrine/collections` (the entities' collections, no ORM) is required;
-  `omnisense/omnibase` `^7.2`, `omnibridge/symfony` `^3.2`.
+  `omnisense/omnibase` `^7.2`, `omnibridge/symfony` `^3.2`, `omnipack/admin` `^2.2`.
 - The practice's entities (`src/Practice/Entity`) and the profession's own (`src/Lawyer/Entity`...) are declared for
   the chosen profession alone through `base.entity_folders` in place of Doctrine mappings (`LegalPractice`,
   `LegalLawyer`... - their aliases with them), so they exist on Eloquent too; before, a site without DoctrineBundle had

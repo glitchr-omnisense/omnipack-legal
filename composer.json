@@ -40,7 +40,7 @@
         "league/flysystem-bundle": "^3.0",
         "omnibridge/doctrine": "^4.0",
         "omnibridge/eloquent": "^2.2",
-        "omnipack/admin": "^2.0",
+        "omnipack/admin": "^2.2",
         "omnipack/office": "^3.1",
         "phpunit/phpunit": "^10.5|^11.0|^12.0",
         "symfony/framework-bundle": "^6.4|^7.0|^8.0",
